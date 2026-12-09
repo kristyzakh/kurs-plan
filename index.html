@@ -113,7 +113,7 @@ footer{font-size:14px;color:var(--mut)}
   .mobhint{display:block}
   .wip{min-height:32px;padding:4px 12px}
 }
-@media(max-width:600px){.prog{grid-template-columns:1fr;justify-items:center}.meters{width:100%}.m{grid-template-columns:84px minmax(0,1fr) 52px}.flow{grid-template-columns:1fr}.note{margin-left:0;flex-basis:100%}.dates{grid-template-columns:1fr}.dates li{display:flex;gap:12px;align-items:center;padding:12px 14px}#me .melbl{flex-basis:100%}#me [data-me]{flex:1 1 0;justify-content:center;padding:0 8px;gap:6px}.ring{width:min(260px,72vw)}.rl b{font-size:46px}.rl span{font-size:14px}.dates b{font-size:20px;flex:none;width:96px}.chip{padding:0 13px}}
+@media(max-width:600px){.prog{grid-template-columns:1fr;justify-items:center}.meters{width:100%}.m{grid-template-columns:84px minmax(0,1fr) 52px}.flow{grid-template-columns:1fr}.note{margin-left:0;flex-basis:100%}.dates{grid-template-columns:1fr}.dates li{display:flex;gap:12px;align-items:center;padding:12px 14px}#me .melbl{flex-basis:100%}#me [data-me],#filters [data-f]{flex:1 1 0;justify-content:center;padding:0 8px;gap:6px}#filters [data-f]{padding:0 4px;font-size:14px}.ring{width:min(260px,72vw)}.rl b{font-size:46px}.rl span{font-size:14px}.dates b{font-size:20px;flex:none;width:96px}.chip{padding:0 13px}}
 @media(prefers-reduced-motion:reduce){.track i,.rf{transition:none}}
 </style>
 </head>
@@ -146,10 +146,7 @@ footer{font-size:14px;color:var(--mut)}
     <button class="chip" data-f="all" aria-pressed="true">Усі</button>
     <button class="chip" data-f="i" aria-pressed="false"><i class="dot" style="background:var(--i)"></i>Іванка</button>
     <button class="chip" data-f="k" aria-pressed="false"><i class="dot" style="background:var(--k)"></i>Крістіна</button>
-    <button class="chip" data-f="e" aria-pressed="false"><i class="dot" style="background:var(--e)"></i>Олена</button>
-    <button class="chip" data-f="v" aria-pressed="false"><i class="dot" style="background:var(--v)"></i>Разом</button>
-    <button class="chip" id="hide" aria-pressed="false">Сховати виконане</button>
-    <span class="note" id="note">Завантажую позначки…</span>
+    <button class="chip" data-f="e" aria-pressed="false"><i class="dot" style="background:var(--e)"></i>Олена</button>    <span class="note" id="note">Завантажую позначки…</span>
   </div>
   <p class="mobhint">Смужка під задачею — її місце в плані з 9.12 до 1.02, червона риска — сьогодні.</p>
   <div class="scroll"><div class="g" id="g"></div></div>
@@ -270,9 +267,7 @@ function render(){
   const all=T.filter(t=>!t.opt),ad=all.filter(isDone).length,p=ad/all.length;
   $('rf').style.strokeDashoffset=(326.73*(1-p)).toFixed(2);$('rf').style.opacity=p>0?1:0;$('rp').textContent=Math.round(p*100)+'%';$('rn').textContent=ad+' з '+all.length+' задач';
   for(const w of ['i','k','e']){const ts=T.filter(t=>t.w===w&&!t.opt),dn=ts.filter(isDone).length;$('mt-'+w).style.width=(dn/ts.length*100)+'%';$('mv-'+w).textContent=dn+' з '+ts.length}
-  document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===fil));
-  $('hide').setAttribute('aria-pressed',hide);
-  document.querySelectorAll('[data-me]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.me===me));
+  document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===fil));  document.querySelectorAll('[data-me]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.me===me));
 }
 function note(t,warn){const n=$('note');n.textContent=t;n.classList.toggle('warn',!!warn)}
 function clean(o){const n={};if(o&&typeof o==='object')for(const[k,x]of Object.entries(o))if(x&&(x.s==='done'||x.s==='doing'))n[k]={s:x.s,by:typeof x.by==='string'?x.by:'',at:typeof x.at==='number'?x.at:0};return n}
@@ -293,9 +288,7 @@ async function put(id,s){
 }
 document.addEventListener('click',e=>{
   const p=e.target.closest('[data-me]');if(p){me=p.dataset.me;try{localStorage.setItem('who',me)}catch(x){}note('Привіт, '+me+'! Тепер можна ставити позначки.');render();return}
-  const f=e.target.closest('[data-f]');if(f){fil=f.dataset.f;render();return}
-  if(e.target.closest('#hide')){hide=!hide;render();return}
-  const c=e.target.closest('[data-ck]');if(c){const id=c.dataset.ck;put(id,st[id]?.s==='done'?null:'done');return}
+  const f=e.target.closest('[data-f]');if(f){fil=f.dataset.f;render();return}  const c=e.target.closest('[data-ck]');if(c){const id=c.dataset.ck;put(id,st[id]?.s==='done'?null:'done');return}
   const w=e.target.closest('[data-wip]');if(w){const id=w.dataset.wip;put(id,st[id]?.s==='doing'?null:'doing')}
 });
 const MW=['i','k','e'];
