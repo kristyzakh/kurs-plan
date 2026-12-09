@@ -28,8 +28,17 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;margin:0 0 6px
 .dates li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .dates b{display:block;font-size:clamp(22px,2.6vw,28px);font-weight:800;line-height:1.1;white-space:nowrap}
 .dates span{font-size:15px;color:var(--mut)}
-.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:24px}
-.meters{display:grid;gap:10px}
+.top{display:grid;gap:16px;margin-top:24px}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.ring{position:relative;width:clamp(160px,20vw,200px);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rb{fill:none;stroke:var(--line);stroke-width:12}
+.rf{fill:none;stroke:var(--ink);stroke-width:12;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset .8s ease}
+.rl{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.25}
+.rl b{font-size:clamp(34px,4vw,42px);font-weight:800;line-height:1}.rl span{font-size:13px;color:var(--mut)}
+.meters{display:grid;gap:14px}
+.mini{display:none}
+.mobhint{display:none;font-size:13px;color:var(--mut);margin:0 0 4px}
 .m{display:grid;grid-template-columns:120px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
 .m b{font-weight:600}.m .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .track{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
@@ -94,9 +103,22 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--i);outline-offs
 .chan .card::after{content:"→";position:absolute;right:-24px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--mut)}
 .arrowdown{font-size:13px;color:var(--mut);margin:-4px 0 10px 8px}
 footer{font-size:14px;color:var(--mut)}
-@media(max-width:900px){.top{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.col:not(:last-child) .card.main::after,.chan .card::after{content:none}}
-@media(max-width:600px){.g{--nc:210px}.m{grid-template-columns:90px minmax(0,1fr) 56px}.flow{grid-template-columns:1fr}.note{margin-left:0;flex-basis:100%}.dates{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}.col:not(:last-child) .card.main::after,.chan .card::after{content:none}}
+@media(max-width:700px){
+  .scroll{overflow:visible;border:0;background:none;border-radius:0}
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>.t,.legend{display:none}.g>.n.hd{display:none!important}
+  .g>.n{position:static;border-right:0;padding:12px 2px;background:none}
+  .lane.n{padding-top:24px;border-top:2px solid var(--ink)}
+  .mini{display:block;position:relative;height:8px;border-radius:4px;background:var(--line);margin-top:8px}
+  .mini i{position:absolute;top:0;bottom:0;border-radius:4px;background:color-mix(in srgb,var(--c) 45%,transparent)}
+  .done .mini i{background:var(--c)}
+  .mini b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--bad)}
+  .mobhint{display:block}
+  .wip{min-height:32px;padding:4px 12px}
+}
+@media(max-width:600px){.prog{grid-template-columns:1fr;justify-items:center}.meters{width:100%}.m{grid-template-columns:84px minmax(0,1fr) 52px}.flow{grid-template-columns:1fr}.note{margin-left:0;flex-basis:100%}.dates{grid-template-columns:1fr}.dates li{display:flex;gap:12px;align-items:baseline;padding:10px 14px}.dates b{font-size:20px;flex:none;width:96px}.chip{padding:0 13px}}
+@media(prefers-reduced-motion:reduce){.track i,.rf{transition:none}}
 </style>
 </head>
 <body>
@@ -109,7 +131,11 @@ footer{font-size:14px;color:var(--mut)}
   </ul>
   <p class="lead">Це інтерактивна дошка, на якій ми відмічаємо виконані задачі й бачимо загальний прогрес нашого проєкту. Відмічай свої задачі, щойно вони виконані: позначки зберігаються й видно всій команді.</p>
   <div class="top">
-    <div class="meters" id="meters"></div>
+    <div class="prog">
+      <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="rb"/><circle cx="60" cy="60" r="52" class="rf" id="rf"/></svg>
+        <div class="rl"><b id="rp">0%</b><span id="rn"></span><span>загальний прогрес</span></div></div>
+      <div class="meters" id="meters"></div>
+    </div>
     <div class="soon" id="soon"><h3>Найближчі терміни</h3><ul></ul></div>
   </div>
 </div></header>
@@ -131,6 +157,7 @@ footer{font-size:14px;color:var(--mut)}
     <button class="chip" id="hide" aria-pressed="false">Сховати виконане</button>
     <span class="note" id="note">Завантажую позначки…</span>
   </div>
+  <p class="mobhint">Смужка під задачею — її місце в плані з 9.12 до 1.02, червона риска — сьогодні.</p>
   <div class="scroll"><div class="g" id="g"></div></div>
   <div class="legend">
     <span><i></i>заплановано</span>
@@ -241,15 +268,14 @@ function render(){
       let meta=`<span${L?' class="late"':''}>${L?'термін минув · ':''}до ${lbl(t.d)}</span>`;
       if(s){const who=s.by||'хтось';const at=typeof s.at==='number'?new Date(s.at):null;meta+=`<span class="${d?'by':''}">${d?'✓ готово':'в роботі'} · ${esc(who)}${at?' · '+at.getDate()+'.'+String(at.getMonth()+1).padStart(2,'0'):''}</span>`}
       if(!d)meta+=`<button class="wip" data-wip="${t.id}" aria-pressed="${g}" ${live?'':'disabled'}>${g?'в роботі':'почати'}</button>`;
-      h+=`<div class="n${d?' done':''}" style="--c:var(--${w})"><div class="task"><button class="ck" role="checkbox" aria-checked="${d}" aria-label="Готово: ${esc(t.t)}" data-ck="${t.id}" ${live?'':'disabled'}><span>${ck}</span></button><div><div class="tt">${esc(t.t)}</div><div class="meta">${meta}</div></div></div></div>`;
+      h+=`<div class="n${d?' done':''}" style="--c:var(--${w})"><div class="task"><button class="ck" role="checkbox" aria-checked="${d}" aria-label="Готово: ${esc(t.t)}" data-ck="${t.id}" ${live?'':'disabled'}><span>${ck}</span></button><div><div class="tt">${esc(t.t)}</div><div class="meta">${meta}</div><div class="mini" title="${lbl(t.s)}–${lbl(t.d)}"><i style="left:${pct(t.s)};width:${pct(t.d-t.s+1)}"></i>${today>=0&&today<N?`<b style="left:${pct(today+.5)}"></b>`:''}</div></div></div></div>`;
       h+=`<div class="t" style="--c:var(--${w})">${bg()}<div class="b${t.opt?' opt':''}${d?' done':g?' doing':''}${L?' late':''}" style="left:${pct(t.s)};width:${pct(t.d-t.s+1)}" title="${lbl(t.s)}–${lbl(t.d)}"></div>${t.id==='e5'?`<div class="vac" style="left:${pct(t.d+1)};width:${pct(N-t.d-1)}">відпустка до 12.02</div>`:''}</div>`;
     }
   }
   $('g').innerHTML=h;
-  const all=T.filter(t=>!t.opt),ad=all.filter(isDone).length;
-  let m=`<div class="m all"><b>Уся команда</b><div class="track"><i style="width:${ad/all.length*100}%"></i></div><span class="v">${ad} з ${all.length}</span></div>`;
-  for(const w of Object.keys(P)){const ts=T.filter(t=>t.w===w&&!t.opt),dn=ts.filter(isDone).length;m+=`<div class="m"><b>${P[w].n}</b><div class="track"><i style="width:${dn/ts.length*100}%;background:var(--${w})"></i></div><span class="v">${dn} з ${ts.length}</span></div>`}
-  $('meters').innerHTML=m;
+  const all=T.filter(t=>!t.opt),ad=all.filter(isDone).length,p=ad/all.length;
+  $('rf').style.strokeDashoffset=(326.73*(1-p)).toFixed(2);$('rf').style.opacity=p>0?1:0;$('rp').textContent=Math.round(p*100)+'%';$('rn').textContent=ad+' з '+all.length+' задач';
+  for(const w of Object.keys(P)){const ts=T.filter(t=>t.w===w&&!t.opt),dn=ts.filter(isDone).length;$('mt-'+w).style.width=(dn/ts.length*100)+'%';$('mv-'+w).textContent=dn+' з '+ts.length}
   const soon=T.filter(t=>!isDone(t)&&t.d<=today+7).sort((a,b)=>a.d-b.d).slice(0,7);
   $('soon').querySelector('ul').innerHTML=soon.length?soon.map(t=>`<li><i class="dot" style="background:var(--${t.w})"></i><span>${esc(t.t)}<span style="color:var(--mut)"> · ${P[t.w].n}</span></span><span class="when${late(t)?' late':''}">${late(t)?'прострочено, ':''}${t.d===today?'сьогодні':'до '+lbl(t.d)}</span></li>`).join(''):'<li><span></span><span>На найближчий тиждень усе зроблено.</span><span></span></li>';
   document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===fil));
@@ -280,6 +306,7 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-ck]');if(c){const id=c.dataset.ck;put(id,st[id]?.s==='done'?null:'done');return}
   const w=e.target.closest('[data-wip]');if(w){const id=w.dataset.wip;put(id,st[id]?.s==='doing'?null:'doing')}
 });
+$('meters').innerHTML=Object.keys(P).map(w=>`<div class="m"><b>${P[w].n}</b><div class="track"><i id="mt-${w}" style="width:0;background:var(--${w})"></i></div><span class="v" id="mv-${w}"></span></div>`).join('');
 render();
 if(!API)note('Сховище позначок ще не підключене.',true);
 else{load();setInterval(()=>{if(!document.hidden)load()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})}
