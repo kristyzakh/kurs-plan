@@ -44,10 +44,6 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;margin:0 0 6px
 .track{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
 .track i{display:block;height:100%;border-radius:7px;transition:width .5s}
 .m.all{font-size:17px}.m.all .track{height:20px;border-radius:10px}.m.all .track i{background:var(--ink)}
-.soon{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.soon h3{margin:0 0 8px;font-size:17px}.soon ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.soon li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:baseline;font-size:15px}
-.soon .dot{width:10px;height:10px;border-radius:50%}.soon .when{white-space:nowrap;color:var(--mut);font-size:14px}.soon .late{color:var(--bad);font-weight:600}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:26px 0 14px}
 .chip{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:22px;padding:0 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -135,9 +131,7 @@ footer{font-size:14px;color:var(--mut)}
       <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="rb"/><circle cx="60" cy="60" r="52" class="rf" id="rf"/></svg>
         <div class="rl"><b id="rp">0%</b><span id="rn"></span><span>загальний прогрес</span></div></div>
       <div class="meters" id="meters"></div>
-    </div>
-    <div class="soon" id="soon"><h3>Найближчі терміни</h3><ul></ul></div>
-  </div>
+    </div>  </div>
 </div></header>
 
 <main class="band" style="padding-top:0"><div class="wrap">
@@ -276,8 +270,6 @@ function render(){
   const all=T.filter(t=>!t.opt),ad=all.filter(isDone).length,p=ad/all.length;
   $('rf').style.strokeDashoffset=(326.73*(1-p)).toFixed(2);$('rf').style.opacity=p>0?1:0;$('rp').textContent=Math.round(p*100)+'%';$('rn').textContent=ad+' з '+all.length+' задач';
   for(const w of ['i','k','e']){const ts=T.filter(t=>t.w===w&&!t.opt),dn=ts.filter(isDone).length;$('mt-'+w).style.width=(dn/ts.length*100)+'%';$('mv-'+w).textContent=dn+' з '+ts.length}
-  const soon=T.filter(t=>!isDone(t)&&t.d<=today+7).sort((a,b)=>a.d-b.d).slice(0,7);
-  $('soon').querySelector('ul').innerHTML=soon.length?soon.map(t=>`<li><i class="dot" style="background:var(--${t.w})"></i><span>${esc(t.t)}<span style="color:var(--mut)"> · ${P[t.w].n}</span></span><span class="when${late(t)?' late':''}">${late(t)?'прострочено, ':''}${t.d===today?'сьогодні':'до '+lbl(t.d)}</span></li>`).join(''):'<li><span></span><span>На найближчий тиждень усе зроблено.</span><span></span></li>';
   document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===fil));
   $('hide').setAttribute('aria-pressed',hide);
   document.querySelectorAll('[data-me]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.me===me));
