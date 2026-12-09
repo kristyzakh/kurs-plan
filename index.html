@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>План запуску курсу</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: робочий і спокійний, як спільний план команди на стіні салону
+   IDEA: книга запису салону — рядки людей, стовпці днів, позначки ручкою
+   PICTURE: сама шкала задач зі смугами за датами, лінією «сьогодні» і святами
+   COLOUR and TYPE: білий папір, чорний текст, чотири кольори людей; зелений не беремо — він означає «готово»; Onest
+   LAYOUT: заголовок, ключові дати й прогрес, найближчі терміни, шкала, воронка */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#141317);--card:light-dark(#fff,#1d1c22);--ink:light-dark(#1b1a1f,#eeece8);--mut:light-dark(#6d6a72,#a19da8);--line:light-dark(#e6e2da,#2e2c35);--hol:light-dark(#f3eee4,#221f1a);
+--i:#2f6fde;--k:#d23f7d;--e:#c98a10;--v:#6d52c9;--bad:#d1342c;--ok:light-dark(#1f7a45,#5cc58a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance}
+h1 span{display:block;font-size:.5em;font-weight:600;color:var(--mut);margin-top:6px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;margin:0 0 6px}
+.lead{color:var(--mut);max-width:66ch;margin:0}
+.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 18px;padding:0;list-style:none}
+.dates li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.dates b{display:block;font-size:clamp(22px,2.6vw,28px);font-weight:800;line-height:1.1;white-space:nowrap}
+.dates span{font-size:15px;color:var(--mut)}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:24px}
+.meters{display:grid;gap:10px}
+.m{display:grid;grid-template-columns:120px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
+.m b{font-weight:600}.m .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;border-radius:7px;transition:width .5s}
+.m.all{font-size:17px}.m.all .track{height:20px;border-radius:10px}.m.all .track i{background:var(--ink)}
+.soon{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.soon h3{margin:0 0 8px;font-size:17px}.soon ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.soon li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:baseline;font-size:15px}
+.soon .dot{width:10px;height:10px;border-radius:50%}.soon .when{white-space:nowrap;color:var(--mut);font-size:14px}.soon .late{color:var(--bad);font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:26px 0 14px}
+.chip{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:22px;padding:0 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .dot{width:10px;height:10px;border-radius:50%}
+button:focus-visible,input:focus-visible{outline:3px solid var(--i);outline-offset:2px}
+.note{font-size:14px;color:var(--mut);margin-left:auto}
+.note.warn{color:var(--bad)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.g{display:grid;grid-template-columns:var(--nc,340px) minmax(600px,1fr)}
+.g>.n{position:sticky;left:0;z-index:2;background:var(--card);border-right:1px solid var(--line);padding:8px 12px;border-top:1px solid var(--line)}
+.g>.t{position:relative;border-top:1px solid var(--line);min-height:58px}
+.g>.hd{border-top:0;font-size:13px;color:var(--mut);min-height:100px}
+.lane.n{display:flex;gap:10px;align-items:center;padding-top:16px}
+.lane.n b{font-size:17px}.lane.n span{color:var(--mut);font-size:13px}
+.lane .sw{width:14px;height:14px;border-radius:4px;flex:none}
+.hol{position:absolute;top:0;bottom:0;background:var(--hol)}
+.now{position:absolute;top:0;bottom:0;width:2px;background:var(--bad);z-index:1}
+.wk{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.tick{position:absolute;bottom:6px;transform:translateX(-50%);white-space:nowrap}
+.ms{position:absolute;top:8px;transform:translateX(-6px);white-space:nowrap;font-size:13px;color:var(--ink)}
+.ms::before{content:"";display:inline-block;width:10px;height:10px;background:var(--ink);transform:rotate(45deg);margin-right:6px}
+.ms.r{transform:translateX(calc(-100% + 6px))}
+.ms.r::before{display:none}.ms.r::after{content:"";display:inline-block;width:10px;height:10px;background:var(--ink);transform:rotate(45deg);margin-left:6px}
+.ms.row2{top:30px}
+.hl{position:absolute;bottom:28px;font-size:12px;color:var(--mut);white-space:nowrap}
+.task{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px;align-items:center}
+.ck{width:44px;height:44px;border:0;background:none;padding:10px;cursor:pointer;margin:-6px 0 -6px -10px}
+.ck span{display:block;width:24px;height:24px;border-radius:7px;border:2px solid var(--c);display:grid;place-items:center}
+.ck[aria-checked=true] span{background:var(--c)}
+.ck svg{width:16px;height:16px;opacity:0}.ck[aria-checked=true] svg{opacity:1}
+.tt{font-size:15px;line-height:1.3}
+.done .tt{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--mut)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mut);margin-top:2px;align-items:center}
+.meta .late{color:var(--bad);font-weight:600}.meta .by{color:var(--ok)}
+.wip{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--mut);padding:2px 9px;cursor:pointer;min-height:26px;position:relative}
+.wip::after{content:"";position:absolute;inset:-9px -4px}
+.wip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.b{position:absolute;top:50%;height:22px;transform:translateY(-50%);border-radius:11px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 18%,transparent);z-index:1}
+.b.doing{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,transparent) 0 6px,color-mix(in srgb,var(--c) 15%,transparent) 6px 12px)}
+.b.done{background:var(--c)}
+.b.opt{border-style:dashed;background:none}
+.b.late{box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 45%,transparent)}
+.vac{position:absolute;top:50%;height:22px;transform:translateY(-50%);border:2px dashed var(--mut);border-radius:11px;font-size:12px;color:var(--mut);display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:26px;height:12px;border-radius:6px;border:2px solid var(--mut);vertical-align:-2px;margin-right:6px}
+.flow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) repeat(3,minmax(0,1fr));gap:30px;margin-top:22px;align-items:start}
+.col h3{font-size:13px;color:var(--mut);font-weight:500;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:12px 14px;margin-bottom:12px;position:relative}
+.card b{display:block;font-size:16px;line-height:1.25;margin-bottom:3px}.card p{margin:0;font-size:14px;color:var(--mut)}
+.card .kpi{margin-top:8px;font-size:13px;color:var(--ink);border-top:1px dashed var(--line);padding-top:6px}
+.card.later{border-left-style:dashed;background:none}
+.col:not(:last-child) .card.main::after{content:"→";position:absolute;right:-24px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--mut)}
+.chan .card::after{content:"→";position:absolute;right:-24px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--mut)}
+.arrowdown{font-size:13px;color:var(--mut);margin:-4px 0 10px 8px}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:900px){.top{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.col:not(:last-child) .card.main::after,.chan .card::after{content:none}}
+@media(max-width:600px){.g{--nc:210px}.m{grid-template-columns:90px minmax(0,1fr) 56px}.flow{grid-template-columns:1fr}.note{margin-left:0;flex-basis:100%}.dates{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Базові стрижки<span>онлайн-курс Олени Захарченко · план запуску</span></h1>
+  <ul class="dates">
+    <li><b>до 31.12</b><span>повне пакування курсу й технічні налаштування</span></li>
+    <li><b>11 січня</b><span>тестовий запуск</span></li>
+    <li><b>1 лютого</b><span>аналіз перших результатів</span></li>
+  </ul>
+  <p class="lead">Це інтерактивна дошка, на якій ми відмічаємо виконані задачі й бачимо загальний прогрес нашого проєкту. Відмічай свої задачі, щойно вони виконані: позначки зберігаються й видно всій команді.</p>
+  <div class="top">
+    <div class="meters" id="meters"></div>
+    <div class="soon" id="soon"><h3>Найближчі терміни</h3><ul></ul></div>
+  </div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+  <h2>Задачі по днях</h2>
+  <div class="bar" id="me" style="margin-bottom:0"><span style="font-weight:600">Хто ви?</span>
+    <button class="chip" data-me="Іванка" aria-pressed="false"><i class="dot" style="background:var(--i)"></i>Іванка</button>
+    <button class="chip" data-me="Крістіна" aria-pressed="false"><i class="dot" style="background:var(--k)"></i>Крістіна</button>
+    <button class="chip" data-me="Олена" aria-pressed="false"><i class="dot" style="background:var(--e)"></i>Олена</button>
+    <span class="note" style="margin-left:0">Так у позначці видно, хто її поставив. Запам'ятовується в цьому браузері.</span>
+  </div>
+  <div class="bar" id="filters">
+    <button class="chip" data-f="all" aria-pressed="true">Усі</button>
+    <button class="chip" data-f="i" aria-pressed="false"><i class="dot" style="background:var(--i)"></i>Іванка</button>
+    <button class="chip" data-f="k" aria-pressed="false"><i class="dot" style="background:var(--k)"></i>Крістіна</button>
+    <button class="chip" data-f="e" aria-pressed="false"><i class="dot" style="background:var(--e)"></i>Олена</button>
+    <button class="chip" data-f="v" aria-pressed="false"><i class="dot" style="background:var(--v)"></i>Разом</button>
+    <button class="chip" id="hide" aria-pressed="false">Сховати виконане</button>
+    <span class="note" id="note">Завантажую позначки…</span>
+  </div>
+  <div class="scroll"><div class="g" id="g"></div></div>
+  <div class="legend">
+    <span><i></i>заплановано</span>
+    <span><i style="background:repeating-linear-gradient(135deg,var(--mut) 0 4px,transparent 4px 8px)"></i>в роботі</span>
+    <span><i style="background:var(--mut)"></i>готово</span>
+    <span><i style="border-style:dashed"></i>за бажанням</span>
+    <span><i style="box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 45%,transparent)"></i>термін минув</span>
+    <span><i style="width:3px;border:0;background:var(--bad);border-radius:0"></i>сьогодні</span>
+  </div>
+</div></main>
+
+<section class="band" style="background:var(--card);border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Воронка січневого тесту</h2>
+  <p class="lead">Шлях клієнта від реклами до Telegram-групи. Колір смуги зліва — хто відповідає за крок. Під кожним кроком — що на ньому вимірюємо.</p>
+  <div class="flow">
+    <div class="col chan"><h3>Звідки приходять</h3>
+      <div class="card" style="--c:var(--k)"><b>Реклама Meta</b><p>Instagram і Facebook · 300–500 € · Іспанія, російська й українська</p><div class="kpi">CTR і ціна кліку</div></div>
+      <div class="card" style="--c:var(--i)"><b>Reels, Shorts, TikTok</b><p>3 вертикальні ролики, органіка</p></div>
+      <div class="card" style="--c:var(--i)"><b>YouTube-канал Олени</b><p>трейлер, посилання в описі</p></div>
+      <div class="card" style="--c:var(--e)"><b>Власні канали Олени</b><p>Instagram, клієнтки салону, знайомі майстри</p></div>
+    </div>
+    <div class="col"><h3>Довіра</h3>
+      <div class="card" style="--c:var(--i)"><b>Instagram Олени</b><p>Вітрина довіри: роботи, відгуки, посилання на лендинг. Сюди приходять з роликів і YouTube.</p></div>
+      <p class="arrowdown">Реклама веде одразу на лендинг, оминаючи Instagram.</p>
+    </div>
+    <div class="col"><h3>Рішення</h3>
+      <div class="card main" style="--c:var(--k)"><b>Лендинг курсу</b><p>програма, хто така Олена, 49 € «ціна першого запуску»</p><div class="kpi">Чи дійшли до сторінки, скільки почали оплату</div></div>
+    </div>
+    <div class="col"><h3>Покупка</h3>
+      <div class="card main" style="--c:var(--k)"><b>Оплата</b><p>картка або Bizum на рахунок Олени, галочка про доступ</p><div class="kpi">Покупки й ціна покупця, межа ≈ 40 €</div></div>
+    </div>
+    <div class="col"><h3>Після покупки</h3>
+      <div class="card" style="--c:var(--k)"><b>Доступ до курсу</b><p>лист + платформа: уроки, схеми, PDF</p><div class="kpi">Чи всі отримали доступ без нашої допомоги</div></div>
+      <p class="arrowdown">↓</p>
+      <div class="card" style="--c:var(--e)"><b>Telegram-група учнів</b><p>Олена відповідає на запитання, корисний контент за планом</p></div>
+      <p class="arrowdown">↓ прогрів</p>
+      <div class="card later" style="--c:var(--mut)"><b>Офлайн-семінар у Валенсії</b><p>пізніше: першими пропонуємо учням</p><div class="kpi">Скільки учнів хочуть на семінар</div></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Позначки зберігаються в Google-таблиці команди й оновлюються на сторінці кожні 20 секунд.</div></footer>
+
+<script>
+{
+const S=new Date(2026,11,9),N=55;
+const P={i:{n:'Іванка',r:'монтаж, відео, соцмережі'},k:{n:'Крістіна',r:'продажі, платформа, реклама'},e:{n:'Олена',r:'експертка й авторка курсу'},v:{n:'Разом',r:'спільні задачі'}};
+const T=[
+['l0','i','Монтаж: Урок 0. Вступ','2026-12-09','2026-12-12'],
+['l1m','i','Монтаж: Урок 1, манекен (на ньому перевіряємо платформу)','2026-12-09','2026-12-14'],
+['l1p','i','Монтаж: Урок 1, модель (чернетка для озвучки)','2026-12-12','2026-12-16'],
+['l2','i','Монтаж: Урок 2, манекен і модель','2026-12-14','2026-12-18'],
+['l3','i','Монтаж: Урок 3, манекен (модель не знімали)','2026-12-17','2026-12-22'],
+['i6','i','Накласти озвучку Олени на уроки з моделлю','2026-12-19','2026-12-22'],
+['ifin','i','Субтитри й водяний знак на всіх уроках','2026-12-20','2026-12-23'],
+['i5','i','Трейлер для YouTube','2026-12-17','2026-12-23'],
+['i7','i','3 вертикальні ролики','2026-12-22','2026-12-28'],
+['i8','i','YouTube-канал Олени, публікація трейлера','2027-01-02','2027-01-08'],
+['i9','i','Ролики в соцмережах, відповіді покупцям','2027-01-11','2027-02-01'],
+['k1','k','Опис для трейлерів і роликів','2026-12-09','2026-12-12'],
+['k2','k','Вибрати платформу, пробний урок','2026-12-09','2026-12-14'],
+['k3','k','Затвердити ціну','2026-12-14','2026-12-16'],
+['k4','k','Програма й опис курсу','2026-12-14','2026-12-18'],
+['k5','k','Оплата на рахунок Олени','2026-12-15','2026-12-18'],
+['k6','k','PDF і схеми до кожного уроку','2026-12-16','2026-12-27'],
+['k7','k','Лендинг','2026-12-19','2026-12-28'],
+['k8','k','Зібрати курс на платформі','2026-12-22','2026-12-28'],
+['k9','k','Оферта, повернення, приватність (з gestor)','2026-12-22','2026-12-30'],
+['k10','k','Контент-план для Telegram-групи','2026-12-26','2026-12-30'],
+['k11','k','Піксель, подія покупки, кампанія','2027-01-02','2027-01-07'],
+['k12','k','Реклама, звіти 18 і 25 січня','2027-01-11','2027-02-01'],
+['e1','e','Документи для підключення оплати','2026-12-10','2026-12-15'],
+['e2','e','Перевірити програму й опис','2026-12-18','2026-12-20'],
+['e3','e','Перевірити уроки, PDF і схеми','2026-12-23','2026-12-27'],
+['e4','e','Відеозвернення для лендингу (за бажанням)','2026-12-22','2026-12-28',1],
+['e5','e','Відповіді в Telegram-групі учнів','2027-01-11','2027-01-25'],
+['v1','v','Озвучка уроків з моделлю: Крістіна й Олена','2026-12-17','2026-12-19'],
+['v2','v','Тестова покупка від початку до кінця','2027-01-05','2027-01-07'],
+['v3','v','Аналіз перших результатів і рішення','2027-01-25','2027-02-01']
+].map(([id,w,t,s,d,opt])=>({id,w,t,s:day(s),d:day(d),opt:!!opt}));
+function day(s){const[y,m,d]=s.split('-').map(Number);return Math.round((new Date(y,m-1,d)-S)/864e5)}
+function lbl(n){const x=new Date(S);x.setDate(x.getDate()+n);return x.getDate()+'.'+String(x.getMonth()+1).padStart(2,'0')}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=n=>(n/N*100).toFixed(3)+'%';
+const nd=new Date(),today=Math.round((new Date(nd.getFullYear(),nd.getMonth(),nd.getDate())-S)/864e5);
+const ck='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const API='';
+let st={},fil='all',hide=false,live=false,me='';
+try{me=localStorage.getItem('who')||''}catch(e){}
+const $=id=>document.getElementById(id);
+const isDone=t=>st[t.id]?.s==='done',isDoing=t=>st[t.id]?.s==='doing';
+const late=t=>!isDone(t)&&t.d<today;
+
+function bg(){let h=`<div class="hol" style="left:${pct(15)};width:${pct(14)}"></div>`;for(let n=5;n<N;n+=7)h+=`<div class="wk" style="left:${pct(n)}"></div>`;if(today>=0&&today<N)h+=`<div class="now" style="left:${pct(today+.5)}"></div>`;return h}
+function header(){let h=bg();for(let n=5;n<N;n+=7)h+=`<span class="tick" style="left:${pct(n)}">${lbl(n)}</span>`;
+h+=`<span class="hl" style="left:calc(${pct(15)} + 6px)">свята 24.12–6.01</span>`;
+h+=`<span class="ms" style="left:${pct(.5)}">9.12 дзвінок</span><span class="ms r row2" style="left:${pct(22.5)}">курс упаковано 31.12</span><span class="ms" style="left:${pct(33.5)}">11.01 запуск</span><span class="ms r row2" style="left:${pct(54.5)}">аналіз 1.02</span>`;return h}
+
+function render(){
+  let h=`<div class="n hd" style="display:flex;align-items:flex-end;padding-bottom:8px">Задача</div><div class="t hd">${header()}</div>`;
+  for(const w of Object.keys(P)){
+    if(fil!=='all'&&fil!==w)continue;
+    const ts=T.filter(t=>t.w===w),dn=ts.filter(isDone).length;
+    h+=`<div class="n lane"><i class="sw" style="background:var(--${w})"></i><div><b>${P[w].n}</b> <span>${dn} з ${ts.length}</span><br><span>${P[w].r}</span></div></div><div class="t">${bg()}</div>`;
+    for(const t of ts){
+      if(hide&&isDone(t))continue;
+      const s=st[t.id],d=isDone(t),g=isDoing(t),L=late(t);
+      let meta=`<span${L?' class="late"':''}>${L?'термін минув · ':''}до ${lbl(t.d)}</span>`;
+      if(s){const who=s.by||'хтось';const at=typeof s.at==='number'?new Date(s.at):null;meta+=`<span class="${d?'by':''}">${d?'✓ готово':'в роботі'} · ${esc(who)}${at?' · '+at.getDate()+'.'+String(at.getMonth()+1).padStart(2,'0'):''}</span>`}
+      if(!d)meta+=`<button class="wip" data-wip="${t.id}" aria-pressed="${g}" ${live?'':'disabled'}>${g?'в роботі':'почати'}</button>`;
+      h+=`<div class="n${d?' done':''}" style="--c:var(--${w})"><div class="task"><button class="ck" role="checkbox" aria-checked="${d}" aria-label="Готово: ${esc(t.t)}" data-ck="${t.id}" ${live?'':'disabled'}><span>${ck}</span></button><div><div class="tt">${esc(t.t)}</div><div class="meta">${meta}</div></div></div></div>`;
+      h+=`<div class="t" style="--c:var(--${w})">${bg()}<div class="b${t.opt?' opt':''}${d?' done':g?' doing':''}${L?' late':''}" style="left:${pct(t.s)};width:${pct(t.d-t.s+1)}" title="${lbl(t.s)}–${lbl(t.d)}"></div>${t.id==='e5'?`<div class="vac" style="left:${pct(t.d+1)};width:${pct(N-t.d-1)}">відпустка до 12.02</div>`:''}</div>`;
+    }
+  }
+  $('g').innerHTML=h;
+  const all=T.filter(t=>!t.opt),ad=all.filter(isDone).length;
+  let m=`<div class="m all"><b>Уся команда</b><div class="track"><i style="width:${ad/all.length*100}%"></i></div><span class="v">${ad} з ${all.length}</span></div>`;
+  for(const w of Object.keys(P)){const ts=T.filter(t=>t.w===w&&!t.opt),dn=ts.filter(isDone).length;m+=`<div class="m"><b>${P[w].n}</b><div class="track"><i style="width:${dn/ts.length*100}%;background:var(--${w})"></i></div><span class="v">${dn} з ${ts.length}</span></div>`}
+  $('meters').innerHTML=m;
+  const soon=T.filter(t=>!isDone(t)&&t.d<=today+7).sort((a,b)=>a.d-b.d).slice(0,7);
+  $('soon').querySelector('ul').innerHTML=soon.length?soon.map(t=>`<li><i class="dot" style="background:var(--${t.w})"></i><span>${esc(t.t)}<span style="color:var(--mut)"> · ${P[t.w].n}</span></span><span class="when${late(t)?' late':''}">${late(t)?'прострочено, ':''}${t.d===today?'сьогодні':'до '+lbl(t.d)}</span></li>`).join(''):'<li><span></span><span>На найближчий тиждень усе зроблено.</span><span></span></li>';
+  document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===fil));
+  $('hide').setAttribute('aria-pressed',hide);
+  document.querySelectorAll('[data-me]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.me===me));
+}
+function note(t,warn){const n=$('note');n.textContent=t;n.classList.toggle('warn',!!warn)}
+function clean(o){const n={};if(o&&typeof o==='object')for(const[k,x]of Object.entries(o))if(x&&(x.s==='done'||x.s==='doing'))n[k]={s:x.s,by:typeof x.by==='string'?x.by:'',at:typeof x.at==='number'?x.at:0};return n}
+let busy=0;
+async function load(){
+  if(!API||busy)return;
+  try{const r=await fetch(API);if(!r.ok)throw 0;const j=await r.json();if(busy)return;st=clean(j);live=true;note('Позначки зберігаються й видно всій команді.');render()}
+  catch(e){note('Не вдалося завантажити позначки. Перевірте інтернет і оновіть сторінку.',true)}
+}
+async function put(id,s){
+  if(!live)return;
+  if(!me){$('me').scrollIntoView({behavior:'smooth',block:'center'});note('Спершу оберіть, хто ви, — кнопки над задачами.',true);return}
+  const prev=st[id];
+  if(s)st={...st,[id]:{s,by:me,at:Date.now()}};else{st={...st};delete st[id]}
+  render();busy++;
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id,s:s||'',by:me})});if(!r.ok)throw 0;const j=await r.json();busy--;if(!busy){st=clean(j);render()}note('Збережено.')}
+  catch(e){busy--;st={...st};if(prev)st[id]=prev;else delete st[id];render();note('Не збереглося. Спробуйте ще раз.',true)}
+}
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-me]');if(p){me=p.dataset.me;try{localStorage.setItem('who',me)}catch(x){}note('Привіт, '+me+'! Тепер можна ставити позначки.');render();return}
+  const f=e.target.closest('[data-f]');if(f){fil=f.dataset.f;render();return}
+  if(e.target.closest('#hide')){hide=!hide;render();return}
+  const c=e.target.closest('[data-ck]');if(c){const id=c.dataset.ck;put(id,st[id]?.s==='done'?null:'done');return}
+  const w=e.target.closest('[data-wip]');if(w){const id=w.dataset.wip;put(id,st[id]?.s==='doing'?null:'doing')}
+});
+render();
+if(!API)note('Сховище позначок ще не підключене.',true);
+else{load();setInterval(()=>{if(!document.hidden)load()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})}
+}
+</script>
+</body>
+</html>
