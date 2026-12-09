@@ -76,6 +76,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--i);outline-offs
 .ck[aria-checked=true] span{background:var(--c)}
 .ck svg{width:16px;height:16px;opacity:0}.ck[aria-checked=true] svg{opacity:1}
 .tt{font-size:15px;line-height:1.3}
+.nt{font-size:13px;line-height:1.35;color:var(--mut);margin-top:3px}
 .done .tt{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--mut)}
 .meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mut);margin-top:2px;align-items:center}
 .meta .late{color:var(--bad);font-weight:600}.meta .by{color:var(--ok)}
@@ -202,28 +203,26 @@ const T=[
 ['l3','i','Монтаж: Урок 3, манекен','2026-12-09','2026-12-31'],
 ['i6','i','Накласти озвучку Олени на уроки з моделлю','2026-12-09','2026-12-31'],
 ['i5','i','Трейлер для YouTube','2026-12-09','2026-12-31'],
+['i10','i','Опис для трейлера','2026-12-09','2026-12-31'],
+['i12','i','Стратегія й контент-план соцмереж на січень','2027-01-01','2027-01-11',0,'Instagram, Telegram-група з учасницями; у TikTok і YouTube Shorts дублюємо рілзи або тестуємо інші формати'],
+['i11','i','Контент-план для Telegram-групи','2027-01-01','2027-01-11'],
 ['i7','i','Прогрів у соцмережах до запуску','2027-01-01','2027-01-11'],
-['k1','k','Опис для трейлерів і роликів','2026-12-09','2026-12-31'],
-['k2','k','Вибрати платформу, пробний урок','2026-12-09','2026-12-31'],
-['k3','k','Затвердити ціну','2026-12-09','2026-12-31'],
-['k4','k','Програма й опис курсу','2026-12-09','2026-12-31'],
-['k5','k','Оплата на рахунок Олени','2026-12-09','2026-12-31'],
-['k6','k','PDF і схеми до кожного уроку','2026-12-09','2026-12-31'],
-['k7','k','Лендинг','2026-12-09','2026-12-31'],
-['k8','k','Зібрати курс на платформі','2026-12-09','2026-12-31'],
+['k2','k','Вибрати платформу для курсу','2026-12-09','2026-12-31'],
+['k7','k','Розробка лендингу для курсу','2026-12-09','2026-12-31'],
+['k5','k','Налаштувати онлайн-оплату','2026-12-09','2026-12-31'],
+['kpl','k','Допрацювати P&L з новою ціною 49 € за курс','2026-12-09','2026-12-31'],
 ['k9','k','Оферта, повернення, приватність','2026-12-09','2026-12-31'],
-['k10','k','Контент-план для Telegram-групи','2026-12-09','2026-12-31'],
-['k11','k','Піксель, подія покупки, кампанія','2027-01-02','2027-01-07'],
-['k12','k','Реклама, звіти 18 і 25 січня','2027-01-11','2027-01-31'],
-['e1','e','Документи для підключення оплати','2026-12-09','2026-12-31'],
-['e2','e','Перевірити програму й опис','2026-12-09','2026-12-31'],
-['e3','e','Перевірити уроки, PDF і схеми','2026-12-09','2026-12-31'],
-['e4','e','Відеозвернення для лендингу','2026-12-09','2026-12-31',1],
-['e5','e','Відповіді в Telegram-групі учнів','2027-01-11','2027-01-25'],
-['v1','v','Озвучка уроків з моделлю: Крістіна й Олена','2026-12-09','2026-12-31'],
+['kyt','k','Створити YouTube-канал для Олени','2026-12-09','2026-12-31'],
+['k8','k','Налаштувати курс на платформі','2027-01-01','2027-01-11'],
+['kcj','k','Створити customer journey map','2027-01-01','2027-01-11'],
+['kad','k','Стратегія реклами й воронка продажу','2027-01-01','2027-01-11'],
+['ev1','e','Озвучка уроку 1 на моделі','2026-12-09','2026-12-31'],
+['ev2','e','Озвучка уроку 2 на моделі','2026-12-09','2026-12-31'],
+['e3','e','Перевірити всі відеоуроки','2027-01-01','2027-01-11'],
+['epdf','e','Перевірити PDF-файли зі схемами','2027-01-01','2027-01-11'],
 ['v2','v','Тестова покупка від початку до кінця','2027-01-05','2027-01-07'],
 ['v3','v','Аналіз перших результатів і рішення','2027-01-25','2027-02-01']
-].map(([id,w,t,s,d,opt])=>({id,w,t,s:day(s),d:day(d),opt:!!opt}));
+].map(([id,w,t,s,d,opt,note])=>({id,w,t,s:day(s),d:day(d),opt:!!opt,note}));
 function day(s){const[y,m,d]=s.split('-').map(Number);return Math.round((new Date(y,m-1,d)-S)/864e5)}
 function lbl(n){const x=new Date(S);x.setDate(x.getDate()+n);return x.getDate()+'.'+String(x.getMonth()+1).padStart(2,'0')}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -252,15 +251,15 @@ function render(){
    h+=`<div class="n month"><b>${mn}</b><span>${ms}</span></div><div class="t month">${bg()}</div>`;
    for(const w of Object.keys(P)){
     const ts=mt.filter(t=>t.w===w);if(!ts.length)continue;const dn=ts.filter(isDone).length;
-    h+=`<div class="n lane"><i class="sw" style="background:var(--${w})"></i><div><b>${P[w].n}</b> <span>${dn} з ${ts.length}</span></div></div><div class="t">${bg()}</div>`;
+    h+=`<div class="n lane"><i class="sw" style="background:var(--${w})"></i><div><b>${P[w].n}</b> <span>${dn} з ${ts.length}</span>${w==='e'&&mi===0?'<br><span>у відпустці 25.01–12.02</span>':''}</div></div><div class="t">${bg()}${w==='e'&&mi===0?`<div class="vac" style="left:${pct(47)};width:${pct(N-47)}">відпустка до 12.02</div>`:''}</div>`;
     for(const t of ts){
       if(hide&&isDone(t))continue;
       const s=st[t.id],d=isDone(t),g=isDoing(t),L=late(t);
       let meta=`<span${L?' class="late"':''}>${L?'термін минув · ':''}до ${lbl(t.d)}</span>`;
       if(s){const who=s.by||'хтось';const at=s.at>0?new Date(s.at):null;meta+=`<span class="${d?'by':''}">${d?'✓ готово':'в роботі'} · ${esc(who)}${at?' · '+at.getDate()+'.'+String(at.getMonth()+1).padStart(2,'0'):''}</span>`}
       if(!d)meta+=`<button class="wip" data-wip="${t.id}" aria-pressed="${g}" ${live?'':'disabled'}>${g?'в роботі':'почати'}</button>`;
-      h+=`<div class="n${d?' done':''}" style="--c:var(--${w})"><div class="task"><button class="ck" role="checkbox" aria-checked="${d}" aria-label="Готово: ${esc(t.t)}" data-ck="${t.id}" ${live?'':'disabled'}><span>${ck}</span></button><div><div class="tt">${esc(t.t)}</div><div class="meta">${meta}</div>${d||g?`<div class="mini" title="${lbl(t.s)}–${lbl(t.d)}"><i style="left:${pct(t.s)};width:${pct(t.d-t.s+1)}"></i></div>`:''}</div></div></div>`;
-      h+=`<div class="t" style="--c:var(--${w})">${bg()}${d||g?`<div class="b${d?' done':' doing'}${L?' late':''}" style="left:${pct(t.s)};width:${pct(t.d-t.s+1)}" title="${lbl(t.s)}–${lbl(t.d)}"></div>`:''}${t.id==='e5'?`<div class="vac" style="left:${pct(t.d+1)};width:${pct(N-t.d-1)}">відпустка до 12.02</div>`:''}</div>`;
+      h+=`<div class="n${d?' done':''}" style="--c:var(--${w})"><div class="task"><button class="ck" role="checkbox" aria-checked="${d}" aria-label="Готово: ${esc(t.t)}" data-ck="${t.id}" ${live?'':'disabled'}><span>${ck}</span></button><div><div class="tt">${esc(t.t)}</div>${t.note?`<div class="nt">${esc(t.note)}</div>`:''}<div class="meta">${meta}</div>${d||g?`<div class="mini" title="${lbl(t.s)}–${lbl(t.d)}"><i style="left:${pct(t.s)};width:${pct(t.d-t.s+1)}"></i></div>`:''}</div></div></div>`;
+      h+=`<div class="t" style="--c:var(--${w})">${bg()}${d||g?`<div class="b${d?' done':' doing'}${L?' late':''}" style="left:${pct(t.s)};width:${pct(t.d-t.s+1)}" title="${lbl(t.s)}–${lbl(t.d)}"></div>`:''}</div>`;
     }
   }}
   $('g').innerHTML=h;
