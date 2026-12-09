@@ -56,7 +56,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--i);outline-offs
 .g>.n{position:sticky;left:0;z-index:2;background:var(--card);border-right:1px solid var(--line);padding:8px 12px;border-top:1px solid var(--line)}
 .g>.t{position:relative;border-top:1px solid var(--line);min-height:58px}
 .g>.hd{border-top:0;font-size:13px;color:var(--mut);min-height:100px}
-.lane.n{display:flex;gap:10px;align-items:center;padding-top:16px}
+.lane.n{display:flex;gap:10px;align-items:center;padding-top:14px}
+.g>.n.month{padding:22px 12px 10px;background:var(--bg);border-top:2px solid var(--ink)}.g>.t.month{background:var(--bg);border-top:2px solid var(--ink)}
+.month b{display:block;font-size:22px;font-weight:800;line-height:1.1}.month span{font-size:14px;color:var(--mut)}
 .lane.n b{font-size:17px}.lane.n span{color:var(--mut);font-size:13px}
 .lane .sw{width:14px;height:14px;border-radius:4px;flex:none}
 .hol{position:absolute;top:0;bottom:0;background:var(--hol)}
@@ -103,7 +105,8 @@ footer{font-size:14px;color:var(--mut)}
   .g{grid-template-columns:minmax(0,1fr)}
   .g>.t,.legend{display:none}.g>.n.hd{display:none!important}
   .g>.n{position:static;border-right:0;padding:12px 2px;background:none}
-  .lane.n{padding-top:24px;border-top:2px solid var(--ink)}
+  .lane.n{padding-top:18px}
+  .g>.n.month{padding:30px 2px 8px;background:none}
   .mini{display:block;position:relative;height:8px;border-radius:4px;background:var(--line);margin-top:8px}
   .mini i{position:absolute;top:0;bottom:0;border-radius:4px;background:color-mix(in srgb,var(--mut) 55%,transparent)}
   .done .mini i{background:var(--c)}
@@ -199,9 +202,7 @@ const T=[
 ['l3','i','Монтаж: Урок 3, манекен','2026-12-09','2026-12-31'],
 ['i6','i','Накласти озвучку Олени на уроки з моделлю','2026-12-09','2026-12-31'],
 ['i5','i','Трейлер для YouTube','2026-12-09','2026-12-31'],
-['i7','i','3 вертикальні ролики','2026-12-09','2026-12-31'],
-['i8','i','YouTube-канал Олени, публікація трейлера','2027-01-02','2027-01-08'],
-['i9','i','Ролики в соцмережах, відповіді покупцям','2027-01-11','2027-02-01'],
+['i7','i','Прогрів у соцмережах до запуску','2027-01-01','2027-01-11'],
 ['k1','k','Опис для трейлерів і роликів','2026-12-09','2026-12-31'],
 ['k2','k','Вибрати платформу, пробний урок','2026-12-09','2026-12-31'],
 ['k3','k','Затвердити ціну','2026-12-09','2026-12-31'],
@@ -213,7 +214,7 @@ const T=[
 ['k9','k','Оферта, повернення, приватність','2026-12-09','2026-12-31'],
 ['k10','k','Контент-план для Telegram-групи','2026-12-09','2026-12-31'],
 ['k11','k','Піксель, подія покупки, кампанія','2027-01-02','2027-01-07'],
-['k12','k','Реклама, звіти 18 і 25 січня','2027-01-11','2027-02-01'],
+['k12','k','Реклама, звіти 18 і 25 січня','2027-01-11','2027-01-31'],
 ['e1','e','Документи для підключення оплати','2026-12-09','2026-12-31'],
 ['e2','e','Перевірити програму й опис','2026-12-09','2026-12-31'],
 ['e3','e','Перевірити уроки, PDF і схеми','2026-12-09','2026-12-31'],
@@ -241,12 +242,17 @@ function header(){let h=bg();for(let n=5;n<N;n+=7)h+=`<span class="tick" style="
 h+=`<span class="hl" style="left:calc(${pct(15)} + 6px)">свята 24.12–6.01</span>`;
 h+=`<span class="ms" style="left:${pct(.5)}">9.12 дзвінок</span><span class="ms r row2" style="left:${pct(22.5)}">курс упаковано 31.12</span><span class="ms" style="left:${pct(33.5)}">11.01 запуск</span><span class="ms r row2" style="left:${pct(54.5)}">аналіз 1.02</span>`;return h}
 
+const MO=[[11,'Грудень','до 31 грудня — повне пакування курсу й технічні налаштування'],[0,'Січень','11 січня — тестовий запуск'],[1,'Лютий','1 лютого — аналіз перших результатів']];
+function mon(t){const x=new Date(S);x.setDate(x.getDate()+t.d);return x.getMonth()}
 function render(){
   let h=`<div class="n hd" style="display:flex;align-items:flex-end;padding-bottom:8px">Задача</div><div class="t hd">${header()}</div>`;
-  for(const w of Object.keys(P)){
-    if(fil!=='all'&&fil!==w)continue;
-    const ts=T.filter(t=>t.w===w),dn=ts.filter(isDone).length;
-    h+=`<div class="n lane"><i class="sw" style="background:var(--${w})"></i><div><b>${P[w].n}</b> <span>${dn} з ${ts.length}</span><br><span>${P[w].r}</span></div></div><div class="t">${bg()}</div>`;
+  for(const[mi,mn,ms]of MO){
+   const mt=T.filter(t=>mon(t)===mi&&(fil==='all'||fil===t.w));
+   if(!mt.length)continue;
+   h+=`<div class="n month"><b>${mn}</b><span>${ms}</span></div><div class="t month">${bg()}</div>`;
+   for(const w of Object.keys(P)){
+    const ts=mt.filter(t=>t.w===w);if(!ts.length)continue;const dn=ts.filter(isDone).length;
+    h+=`<div class="n lane"><i class="sw" style="background:var(--${w})"></i><div><b>${P[w].n}</b> <span>${dn} з ${ts.length}</span></div></div><div class="t">${bg()}</div>`;
     for(const t of ts){
       if(hide&&isDone(t))continue;
       const s=st[t.id],d=isDone(t),g=isDoing(t),L=late(t);
@@ -256,7 +262,7 @@ function render(){
       h+=`<div class="n${d?' done':''}" style="--c:var(--${w})"><div class="task"><button class="ck" role="checkbox" aria-checked="${d}" aria-label="Готово: ${esc(t.t)}" data-ck="${t.id}" ${live?'':'disabled'}><span>${ck}</span></button><div><div class="tt">${esc(t.t)}</div><div class="meta">${meta}</div>${d||g?`<div class="mini" title="${lbl(t.s)}–${lbl(t.d)}"><i style="left:${pct(t.s)};width:${pct(t.d-t.s+1)}"></i></div>`:''}</div></div></div>`;
       h+=`<div class="t" style="--c:var(--${w})">${bg()}${d||g?`<div class="b${d?' done':' doing'}${L?' late':''}" style="left:${pct(t.s)};width:${pct(t.d-t.s+1)}" title="${lbl(t.s)}–${lbl(t.d)}"></div>`:''}${t.id==='e5'?`<div class="vac" style="left:${pct(t.d+1)};width:${pct(N-t.d-1)}">відпустка до 12.02</div>`:''}</div>`;
     }
-  }
+  }}
   $('g').innerHTML=h;
   const all=T.filter(t=>!t.opt),ad=all.filter(isDone).length,p=ad/all.length;
   $('rf').style.strokeDashoffset=(326.73*(1-p)).toFixed(2);$('rf').style.opacity=p>0?1:0;$('rp').textContent=Math.round(p*100)+'%';$('rn').textContent=ad+' з '+all.length+' задач';
