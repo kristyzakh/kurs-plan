@@ -235,7 +235,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const pct=n=>(n/N*100).toFixed(3)+'%';
 const nd=new Date(),today=Math.round((new Date(nd.getFullYear(),nd.getMonth(),nd.getDate())-S)/864e5);
 const ck='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const API='';
+const API='https://script.google.com/macros/s/AKfycbxNMjLkMFdQAbht1N2Q_nW-PaCX3wF0o-OJKezBAY0DtC9yjdO24wvTsIZ_tg_kczOOyg/exec';
 let st={},fil='all',hide=false,live=false,me='';
 try{me=localStorage.getItem('who')||''}catch(e){}
 const $=id=>document.getElementById(id);
@@ -257,7 +257,7 @@ function render(){
       if(hide&&isDone(t))continue;
       const s=st[t.id],d=isDone(t),g=isDoing(t),L=late(t);
       let meta=`<span${L?' class="late"':''}>${L?'термін минув · ':''}до ${lbl(t.d)}</span>`;
-      if(s){const who=s.by||'хтось';const at=typeof s.at==='number'?new Date(s.at):null;meta+=`<span class="${d?'by':''}">${d?'✓ готово':'в роботі'} · ${esc(who)}${at?' · '+at.getDate()+'.'+String(at.getMonth()+1).padStart(2,'0'):''}</span>`}
+      if(s){const who=s.by||'хтось';const at=s.at>0?new Date(s.at):null;meta+=`<span class="${d?'by':''}">${d?'✓ готово':'в роботі'} · ${esc(who)}${at?' · '+at.getDate()+'.'+String(at.getMonth()+1).padStart(2,'0'):''}</span>`}
       if(!d)meta+=`<button class="wip" data-wip="${t.id}" aria-pressed="${g}" ${live?'':'disabled'}>${g?'в роботі':'почати'}</button>`;
       h+=`<div class="n${d?' done':''}" style="--c:var(--${w})"><div class="task"><button class="ck" role="checkbox" aria-checked="${d}" aria-label="Готово: ${esc(t.t)}" data-ck="${t.id}" ${live?'':'disabled'}><span>${ck}</span></button><div><div class="tt">${esc(t.t)}</div><div class="meta">${meta}</div><div class="mini" title="${lbl(t.s)}–${lbl(t.d)}"><i style="left:${pct(t.s)};width:${pct(t.d-t.s+1)}"></i>${today>=0&&today<N?`<b style="left:${pct(today+.5)}"></b>`:''}</div></div></div></div>`;
       h+=`<div class="t" style="--c:var(--${w})">${bg()}<div class="b${t.opt?' opt':''}${d?' done':g?' doing':''}${L?' late':''}" style="left:${pct(t.s)};width:${pct(t.d-t.s+1)}" title="${lbl(t.s)}–${lbl(t.d)}"></div>${t.id==='e5'?`<div class="vac" style="left:${pct(t.d+1)};width:${pct(N-t.d-1)}">відпустка до 12.02</div>`:''}</div>`;
