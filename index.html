@@ -113,7 +113,7 @@ footer{font-size:14px;color:var(--mut)}
   .mobhint{display:block}
   .wip{min-height:32px;padding:4px 12px}
 }
-@media(max-width:600px){.prog{grid-template-columns:1fr;justify-items:center}.meters{width:100%}.m{grid-template-columns:84px minmax(0,1fr) 52px}.flow{grid-template-columns:1fr}.note{margin-left:0;flex-basis:100%}.dates{grid-template-columns:1fr}.dates li{display:flex;gap:12px;align-items:center;padding:12px 14px}.ring{width:min(260px,72vw)}.rl b{font-size:46px}.rl span{font-size:14px}.dates b{font-size:20px;flex:none;width:96px}.chip{padding:0 13px}}
+@media(max-width:600px){.prog{grid-template-columns:1fr;justify-items:center}.meters{width:100%}.m{grid-template-columns:84px minmax(0,1fr) 52px}.flow{grid-template-columns:1fr}.note{margin-left:0;flex-basis:100%}.dates{grid-template-columns:1fr}.dates li{display:flex;gap:12px;align-items:center;padding:12px 14px}#me .melbl{flex-basis:100%}#me [data-me]{flex:1 1 0;justify-content:center;padding:0 8px;gap:6px}.ring{width:min(260px,72vw)}.rl b{font-size:46px}.rl span{font-size:14px}.dates b{font-size:20px;flex:none;width:96px}.chip{padding:0 13px}}
 @media(prefers-reduced-motion:reduce){.track i,.rf{transition:none}}
 </style>
 </head>
@@ -136,7 +136,7 @@ footer{font-size:14px;color:var(--mut)}
 
 <main class="band" style="padding-top:0"><div class="wrap">
   <h2>Задачі по днях</h2>
-  <div class="bar" id="me" style="margin-bottom:0"><span style="font-weight:600">Хто ви?</span>
+  <div class="bar" id="me" style="margin-bottom:0"><span class="melbl" style="font-weight:600">Хто ви?</span>
     <button class="chip" data-me="Іванка" aria-pressed="false"><i class="dot" style="background:var(--i)"></i>Іванка</button>
     <button class="chip" data-me="Крістіна" aria-pressed="false"><i class="dot" style="background:var(--k)"></i>Крістіна</button>
     <button class="chip" data-me="Олена" aria-pressed="false"><i class="dot" style="background:var(--e)"></i>Олена</button>
