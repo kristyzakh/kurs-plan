@@ -100,6 +100,24 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--i);outline-offs
 .chan .card::after{content:"→";position:absolute;right:-24px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--mut)}
 .arrowdown{font-size:13px;color:var(--mut);margin:-4px 0 10px 8px}
 footer{font-size:14px;color:var(--mut)}
+.fun{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:22px;align-items:start}
+.fig2 svg{width:100%;height:auto;display:block;font-family:Onest,system-ui,sans-serif}
+.fig2 .t1{font-size:14px;font-weight:600;fill:var(--ink)}.fig2 .t2{font-size:12px;fill:var(--mut)}.fig2 .cap{font-size:11px;fill:var(--mut)}
+.fig2 .big{font-size:17px;font-weight:800;fill:var(--ink)}
+.fx-k{fill:color-mix(in srgb,var(--k) 12%,var(--card));stroke:var(--k);stroke-width:2}
+.fx-i{fill:color-mix(in srgb,var(--i) 12%,var(--card));stroke:var(--i);stroke-width:2}
+.fx-e{fill:color-mix(in srgb,var(--e) 14%,var(--card));stroke:var(--e);stroke-width:2}
+.fig2 .land{stroke-width:2.5}.fig2 .sep{stroke:var(--k);stroke-width:1.5}.fig2 .dt{fill:var(--k)}
+.fig2 .ln{fill:none;stroke:var(--mut);stroke-width:1.8}.fig2 .dash{stroke-dasharray:5 4}.fig2 .ahd{fill:var(--mut)}
+.fig2 .pay{fill:var(--ink)}.fig2 .pay-t{fill:var(--bg)}.fig2 .pay-s{font-size:11px;fill:color-mix(in srgb,var(--bg) 75%,transparent)}
+.fig2 .later{fill:none;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:5 4}
+.who{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin:14px 0 0}.who i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.kph{font-size:17px;margin:0 0 12px}
+.kp{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.kp li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kp b{display:block;font-size:15px}.kp span{font-size:14px;color:var(--mut)}
+@media(max-width:900px){.fun{grid-template-columns:minmax(0,1fr)}.fig2{max-width:500px;margin:0 auto}}
+
 @media(max-width:900px){.flow{grid-template-columns:1fr 1fr}.col:not(:last-child) .card.main::after,.chan .card::after{content:none}}
 @media(max-width:700px){
   .scroll{overflow:visible;border:0;background:none;border-radius:0}
@@ -160,31 +178,41 @@ footer{font-size:14px;color:var(--mut)}
 
 <section class="band" style="background:var(--card);border-top:1px solid var(--line)"><div class="wrap">
   <h2>Воронка січневого тесту</h2>
-  <p class="lead">Шлях клієнта від реклами до Telegram-групи. Колір смуги зліва — хто відповідає за крок. Під кожним кроком — що на ньому вимірюємо.</p>
-  <div class="flow">
-    <div class="col chan"><h3>Звідки приходять</h3>
-      <div class="card" style="--c:var(--k)"><b>Реклама Meta</b><p>Instagram і Facebook · 300–500 € · Іспанія, російська й українська</p><div class="kpi">CTR і ціна кліку</div></div>
-      <div class="card" style="--c:var(--i)"><b>Reels, Shorts, TikTok</b><p>3 вертикальні ролики, органіка</p></div>
-      <div class="card" style="--c:var(--i)"><b>YouTube-канал Олени</b><p>трейлер, посилання в описі</p></div>
-      <div class="card" style="--c:var(--e)"><b>Власні канали Олени</b><p>Instagram, клієнтки салону, знайомі майстри</p></div>
-    </div>
-    <div class="col"><h3>Довіра</h3>
-      <div class="card" style="--c:var(--i)"><b>Instagram Олени</b><p>Вітрина довіри: роботи, відгуки, посилання на лендинг. Сюди приходять з роликів і YouTube.</p></div>
-      <p class="arrowdown">Реклама веде одразу на лендинг, оминаючи Instagram.</p>
-    </div>
-    <div class="col"><h3>Рішення</h3>
-      <div class="card main" style="--c:var(--k)"><b>Лендинг курсу</b><p>програма, хто така Олена, 49 € «ціна першого запуску»</p><div class="kpi">Чи дійшли до сторінки, скільки почали оплату</div></div>
-    </div>
-    <div class="col"><h3>Покупка</h3>
-      <div class="card main" style="--c:var(--k)"><b>Оплата</b><p>картка або Bizum на рахунок Олени, галочка про доступ</p><div class="kpi">Покупки й ціна покупця, межа ≈ 40 €</div></div>
-    </div>
-    <div class="col"><h3>Після покупки</h3>
-      <div class="card" style="--c:var(--k)"><b>Доступ до курсу</b><p>лист + платформа: уроки, схеми, PDF</p><div class="kpi">Чи всі отримали доступ без нашої допомоги</div></div>
-      <p class="arrowdown">↓</p>
-      <div class="card" style="--c:var(--e)"><b>Telegram-група учнів</b><p>Олена відповідає на запитання, корисний контент за планом</p></div>
-      <p class="arrowdown">↓ прогрів</p>
-      <div class="card later" style="--c:var(--mut)"><b>Офлайн-семінар у Валенсії</b><p>пізніше: першими пропонуємо учням</p><div class="kpi">Скільки учнів хочуть на семінар</div></div>
-    </div>
+  <p class="lead">Шлях клієнта: канали трафіку ведуть на лендинг, після оплати людина отримує доступ до курсу й потрапляє в Telegram-групу.</p>
+  <div class="fun">
+    <div><div class="fig2"><svg viewBox="0 0 360 662" role="img" aria-label="Схема воронки: чотири канали трафіку ведуть на лендинг, далі оплата, після оплати — доступ до курсу й Telegram-група, пізніше офлайн-семінар">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs>
+<text x="2" y="14" class="cap">Канали трафіку</text>
+<path d="M289,47 H318 Q332,47 332,61 V268" class="ln"/>
+<rect x="1" y="24" width="288" height="46" rx="23" class="fx-k"/><text x="22" y="44" class="t1">Реклама Meta</text><text x="22" y="60" class="t2">Instagram і Facebook · 300–500 €</text>
+<path d="M289,101 H318 Q332,101 332,115 V268" class="ln"/>
+<rect x="1" y="78" width="288" height="46" rx="23" class="fx-i"/><text x="22" y="98" class="t1">Reels, Shorts, TikTok</text><text x="22" y="114" class="t2">вертикальні ролики, органіка</text>
+<path d="M289,155 H318 Q332,155 332,169 V268" class="ln"/>
+<rect x="1" y="132" width="288" height="46" rx="23" class="fx-i"/><text x="22" y="152" class="t1">YouTube-канал Олени</text><text x="22" y="168" class="t2">трейлер, посилання в описі</text>
+<path d="M289,209 H318 Q332,209 332,223 V268" class="ln"/>
+<rect x="1" y="186" width="288" height="46" rx="23" class="fx-e"/><text x="22" y="206" class="t1">Instagram Олени</text><text x="22" y="222" class="t2">підписниці, клієнтки, знайомі майстри</text>
+<path d="M332,268 Q332,282 318,282 H194 Q180,282 180,296 V302" class="ln" marker-end="url(#ah)"/>
+<rect x="20" y="306" width="320" height="86" rx="14" class="fx-k land"/><line x1="20" y1="326" x2="340" y2="326" class="sep"/><circle cx="35" cy="316" r="3" class="dt"/><circle cx="46" cy="316" r="3" class="dt"/><circle cx="57" cy="316" r="3" class="dt"/>
+<text x="180" y="354" text-anchor="middle" class="big">Лендинг курсу</text><text x="180" y="375" text-anchor="middle" class="t2">програма · хто така Олена · 49 €</text>
+<path d="M180,392 V422" class="ln" marker-end="url(#ah)"/><text x="190" y="411" class="t2">купує</text>
+<rect x="60" y="426" width="240" height="46" rx="23" class="pay"/><text x="180" y="446" text-anchor="middle" class="t1 pay-t">Оплата · 49 €</text><text x="180" y="462" text-anchor="middle" class="t2 pay-s">картка або Bizum на рахунок Олени</text>
+<path d="M180,472 V484 Q180,492 172,492 H96 Q88,492 88,500 V516" class="ln" marker-end="url(#ah)"/>
+<path d="M180,484 Q180,492 188,492 H264 Q272,492 272,500 V516" class="ln" marker-end="url(#ah)"/>
+<rect x="1" y="520" width="174" height="74" rx="14" class="fx-k"/><text x="88" y="551" text-anchor="middle" class="t1">Доступ до курсу</text><text x="88" y="571" text-anchor="middle" class="t2">уроки, схеми, PDF</text>
+<rect x="185" y="520" width="174" height="74" rx="14" class="fx-e"/><text x="272" y="551" text-anchor="middle" class="t1">Telegram-група</text><text x="272" y="571" text-anchor="middle" class="t2">Олена відповідає</text>
+<path d="M272,594 V622" class="ln dash" marker-end="url(#ah)"/><text x="282" y="612" class="t2">прогрів</text>
+<rect x="185" y="626" width="174" height="34" rx="17" class="later"/><text x="272" y="647" text-anchor="middle" class="t2">офлайн-семінар · пізніше</text>
+</svg></div>
+      <p class="who"><span><i style="background:var(--i)"></i>Іванка</span><span><i style="background:var(--k)"></i>Крістіна</span><span><i style="background:var(--e)"></i>Олена</span><span>— колір показує, хто відповідає</span></p></div>
+    <div><h3 class="kph">Що вимірюємо на кожному кроці</h3>
+    <ul class="kp">
+      <li><b>Реклама</b><span>CTR і ціна кліку</span></li>
+      <li><b>Лендинг</b><span>скільки дійшли до сторінки й скільки почали оплату</span></li>
+      <li><b>Оплата</b><span>кількість покупок і ціна покупця, межа ≈ 40 €</span></li>
+      <li><b>Доступ до курсу</b><span>чи всі отримали доступ без нашої допомоги</span></li>
+      <li><b>Telegram-група</b><span>активність учнів, запитання до Олени</span></li>
+      <li><b>Семінар</b><span>скільки учнів хочуть прийти</span></li>
+    </ul></div>
   </div>
 </div></section>
 
