@@ -275,7 +275,7 @@ function render(){
   $('g').innerHTML=h;
   const all=T.filter(t=>!t.opt),ad=all.filter(isDone).length,p=ad/all.length;
   $('rf').style.strokeDashoffset=(326.73*(1-p)).toFixed(2);$('rf').style.opacity=p>0?1:0;$('rp').textContent=Math.round(p*100)+'%';$('rn').textContent=ad+' з '+all.length+' задач';
-  for(const w of Object.keys(P)){const ts=T.filter(t=>t.w===w&&!t.opt),dn=ts.filter(isDone).length;$('mt-'+w).style.width=(dn/ts.length*100)+'%';$('mv-'+w).textContent=dn+' з '+ts.length}
+  for(const w of ['i','k','e']){const ts=T.filter(t=>t.w===w&&!t.opt),dn=ts.filter(isDone).length;$('mt-'+w).style.width=(dn/ts.length*100)+'%';$('mv-'+w).textContent=dn+' з '+ts.length}
   const soon=T.filter(t=>!isDone(t)&&t.d<=today+7).sort((a,b)=>a.d-b.d).slice(0,7);
   $('soon').querySelector('ul').innerHTML=soon.length?soon.map(t=>`<li><i class="dot" style="background:var(--${t.w})"></i><span>${esc(t.t)}<span style="color:var(--mut)"> · ${P[t.w].n}</span></span><span class="when${late(t)?' late':''}">${late(t)?'прострочено, ':''}${t.d===today?'сьогодні':'до '+lbl(t.d)}</span></li>`).join(''):'<li><span></span><span>На найближчий тиждень усе зроблено.</span><span></span></li>';
   document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===fil));
@@ -306,7 +306,8 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-ck]');if(c){const id=c.dataset.ck;put(id,st[id]?.s==='done'?null:'done');return}
   const w=e.target.closest('[data-wip]');if(w){const id=w.dataset.wip;put(id,st[id]?.s==='doing'?null:'doing')}
 });
-$('meters').innerHTML=Object.keys(P).map(w=>`<div class="m"><b>${P[w].n}</b><div class="track"><i id="mt-${w}" style="width:0;background:var(--${w})"></i></div><span class="v" id="mv-${w}"></span></div>`).join('');
+const MW=['i','k','e'];
+$('meters').innerHTML=MW.map(w=>`<div class="m"><b>${P[w].n}</b><div class="track"><i id="mt-${w}" style="width:0;background:var(--${w})"></i></div><span class="v" id="mv-${w}"></span></div>`).join('');
 render();
 if(!API)note('Сховище позначок ще не підключене.',true);
 else{load();setInterval(()=>{if(!document.hidden)load()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})}
