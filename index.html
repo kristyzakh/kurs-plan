@@ -107,7 +107,12 @@ footer{font-size:14px;color:var(--mut)}
 .fx-k{fill:color-mix(in srgb,var(--k) 12%,var(--card));stroke:var(--k);stroke-width:2}
 .fx-i{fill:color-mix(in srgb,var(--i) 12%,var(--card));stroke:var(--i);stroke-width:2}
 .fx-e{fill:color-mix(in srgb,var(--e) 14%,var(--card));stroke:var(--e);stroke-width:2}
-.fig2 .land{stroke-width:2.5}.fig2 .sep{stroke:var(--k);stroke-width:1.5}.fig2 .dt{fill:var(--k)}
+.fig2 .sep{stroke:var(--ink);stroke-width:1.5}.fig2 .dt{fill:var(--ink)}
+.fig2 .paid{fill:var(--k)}.fig2 .paid.q{fill:color-mix(in srgb,var(--k) 55%,var(--card));stroke:var(--k);stroke-width:1.5;stroke-dasharray:4 3}.fig2 .paid-t{fill:#fff}.fig2 .ch{font-size:12.5px}
+.fig2 .org{fill:color-mix(in srgb,var(--i) 12%,var(--card));stroke:var(--i);stroke-width:2}
+.fig2 .land{fill:var(--card);stroke:var(--ink);stroke-width:2.5}.fig2 .step{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.who .lg-paid{background:var(--k);border-radius:3px}.who .lg-org{background:color-mix(in srgb,var(--i) 12%,var(--card));border:2px solid var(--i)}.who .lg-later{border:1.5px dashed var(--mut)}
+
 .fig2 .ln{fill:none;stroke:var(--mut);stroke-width:1.8}.fig2 .dash{stroke-dasharray:5 4}.fig2 .ahd{fill:var(--mut)}
 .fig2 .pay{fill:var(--ink)}.fig2 .pay-t{fill:var(--bg)}.fig2 .pay-s{font-size:11px;fill:color-mix(in srgb,var(--bg) 75%,transparent)}
 .fig2 .later{fill:none;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:5 4}
@@ -178,32 +183,39 @@ footer{font-size:14px;color:var(--mut)}
 
 <section class="band" style="background:var(--card);border-top:1px solid var(--line)"><div class="wrap">
   <h2>Воронка січневого тесту</h2>
-  <p class="lead">Шлях клієнта: канали трафіку ведуть на лендинг, після оплати людина отримує доступ до курсу й потрапляє в Telegram-групу.</p>
+  <p class="lead">Шлях клієнта: платні й органічні канали ведуть на лендинг, після оплати людина отримує доступ до курсу й потрапляє в Telegram-групу, а звідти — до подальших продажів.</p>
   <div class="fun">
-    <div><div class="fig2"><svg viewBox="0 0 360 662" role="img" aria-label="Схема воронки: чотири канали трафіку ведуть на лендинг, далі оплата, після оплати — доступ до курсу й Telegram-група, пізніше офлайн-семінар">
+    <div><div class="fig2"><svg viewBox="0 0 360 570" role="img" aria-label="Схема воронки: платні канали (Meta Ads, Google і YouTube Ads, TikTok Ads під питанням, Telegram-канали) та органічні канали (Instagram і Facebook, YouTube-канал Олени) ведуть на лендинг, далі оплата, доступ до курсу й Telegram-група, потім подальші продажі: офлайн-семінар та індивідуальне менторство">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs>
-<text x="2" y="14" class="cap">Канали трафіку</text>
-<path d="M289,47 H318 Q332,47 332,61 V268" class="ln"/>
-<rect x="1" y="24" width="288" height="46" rx="23" class="fx-k"/><text x="22" y="44" class="t1">Реклама Meta</text><text x="22" y="60" class="t2">Instagram і Facebook · 300–500 €</text>
-<path d="M289,101 H318 Q332,101 332,115 V268" class="ln"/>
-<rect x="1" y="78" width="288" height="46" rx="23" class="fx-i"/><text x="22" y="98" class="t1">Reels, Shorts, TikTok</text><text x="22" y="114" class="t2">вертикальні ролики, органіка</text>
-<path d="M289,155 H318 Q332,155 332,169 V268" class="ln"/>
-<rect x="1" y="132" width="288" height="46" rx="23" class="fx-i"/><text x="22" y="152" class="t1">YouTube-канал Олени</text><text x="22" y="168" class="t2">трейлер, посилання в описі</text>
-<path d="M289,209 H318 Q332,209 332,223 V268" class="ln"/>
-<rect x="1" y="186" width="288" height="46" rx="23" class="fx-e"/><text x="22" y="206" class="t1">Instagram Олени</text><text x="22" y="222" class="t2">підписниці, клієнтки, знайомі майстри</text>
-<path d="M332,268 Q332,282 318,282 H194 Q180,282 180,296 V302" class="ln" marker-end="url(#ah)"/>
-<rect x="20" y="306" width="320" height="86" rx="14" class="fx-k land"/><line x1="20" y1="326" x2="340" y2="326" class="sep"/><circle cx="35" cy="316" r="3" class="dt"/><circle cx="46" cy="316" r="3" class="dt"/><circle cx="57" cy="316" r="3" class="dt"/>
-<text x="180" y="354" text-anchor="middle" class="big">Лендинг курсу</text><text x="180" y="375" text-anchor="middle" class="t2">програма · хто така Олена · 49 €</text>
-<path d="M180,392 V422" class="ln" marker-end="url(#ah)"/><text x="190" y="411" class="t2">купує</text>
-<rect x="60" y="426" width="240" height="46" rx="23" class="pay"/><text x="180" y="446" text-anchor="middle" class="t1 pay-t">Оплата · 49 €</text><text x="180" y="462" text-anchor="middle" class="t2 pay-s">картка або Bizum на рахунок Олени</text>
-<path d="M180,472 V484 Q180,492 172,492 H96 Q88,492 88,500 V516" class="ln" marker-end="url(#ah)"/>
-<path d="M180,484 Q180,492 188,492 H264 Q272,492 272,500 V516" class="ln" marker-end="url(#ah)"/>
-<rect x="1" y="520" width="174" height="74" rx="14" class="fx-k"/><text x="88" y="551" text-anchor="middle" class="t1">Доступ до курсу</text><text x="88" y="571" text-anchor="middle" class="t2">уроки, схеми, PDF</text>
-<rect x="185" y="520" width="174" height="74" rx="14" class="fx-e"/><text x="272" y="551" text-anchor="middle" class="t1">Telegram-група</text><text x="272" y="571" text-anchor="middle" class="t2">Олена відповідає</text>
-<path d="M272,594 V622" class="ln dash" marker-end="url(#ah)"/><text x="282" y="612" class="t2">прогрів</text>
-<rect x="185" y="626" width="174" height="34" rx="17" class="later"/><text x="272" y="647" text-anchor="middle" class="t2">офлайн-семінар · пізніше</text>
+<text x="12" y="14" class="cap">Платні</text><text x="188" y="14" class="cap">Органіка</text>
+<path d="M12,42 H8 Q4,42 4,46 V214" class="ln"/>
+<rect x="12" y="24" width="160" height="36" rx="6" class="paid"/><text x="92" y="47" text-anchor="middle" class="t1 ch paid-t">Meta Ads</text>
+<path d="M12,86 H8 Q4,86 4,90 V214" class="ln"/>
+<rect x="12" y="68" width="160" height="36" rx="6" class="paid"/><text x="92" y="91" text-anchor="middle" class="t1 ch paid-t">Google і YouTube Ads</text>
+<path d="M12,130 H8 Q4,130 4,134 V214" class="ln"/>
+<rect x="12" y="112" width="160" height="36" rx="6" class="paid q"/><text x="92" y="135" text-anchor="middle" class="t1 ch paid-t">TikTok Ads (?)</text>
+<path d="M12,174 H8 Q4,174 4,178 V214" class="ln"/>
+<rect x="12" y="156" width="160" height="36" rx="6" class="paid"/><text x="92" y="179" text-anchor="middle" class="t1 ch paid-t">Telegram-канали</text>
+<path d="M348,42 H352 Q356,42 356,46 V214" class="ln"/>
+<rect x="188" y="24" width="160" height="36" rx="18" class="org"/><text x="268" y="47" text-anchor="middle" class="t1 ch">Instagram і Facebook</text>
+<path d="M348,86 H352 Q356,86 356,90 V214" class="ln"/>
+<rect x="188" y="68" width="160" height="36" rx="18" class="org"/><text x="268" y="91" text-anchor="middle" class="t1 ch">YouTube-канал Олени</text>
+<path d="M4,214 Q4,226 16,226 H108 Q120,226 120,238 V250" class="ln" marker-end="url(#ah)"/>
+<path d="M356,214 Q356,226 344,226 H252 Q240,226 240,238 V250" class="ln" marker-end="url(#ah)"/>
+<rect x="20" y="254" width="320" height="62" rx="14" class="land"/><line x1="20" y1="272" x2="340" y2="272" class="sep"/><circle cx="34" cy="263" r="3" class="dt"/><circle cx="45" cy="263" r="3" class="dt"/><circle cx="56" cy="263" r="3" class="dt"/>
+<text x="180" y="301" text-anchor="middle" class="big">Лендинг курсу</text>
+<path d="M180,316 V344" class="ln" marker-end="url(#ah)"/><text x="190" y="334" class="t2">купує</text>
+<rect x="100" y="348" width="160" height="40" rx="20" class="pay"/><text x="180" y="373" text-anchor="middle" class="t1 pay-t">Оплата</text>
+<path d="M180,388 V398 Q180,406 172,406 H96 Q88,406 88,414 V426" class="ln" marker-end="url(#ah)"/>
+<path d="M180,398 Q180,406 188,406 H264 Q272,406 272,414 V426" class="ln" marker-end="url(#ah)"/>
+<rect x="1" y="430" width="174" height="46" rx="12" class="step"/><text x="88" y="458" text-anchor="middle" class="t1">Доступ до курсу</text>
+<rect x="185" y="430" width="174" height="46" rx="12" class="step"/><text x="272" y="458" text-anchor="middle" class="t1">Telegram-група</text>
+<path d="M272,476 V488 Q272,496 264,496 H96 Q88,496 88,504 V516" class="ln dash" marker-end="url(#ah)"/>
+<path d="M272,488 V516" class="ln dash" marker-end="url(#ah)"/><text x="282" y="503" class="t2">прогрів</text>
+<rect x="1" y="520" width="174" height="48" rx="24" class="later"/><text x="88" y="549" text-anchor="middle" class="t1">Офлайн-семінар</text>
+<rect x="185" y="520" width="174" height="48" rx="24" class="later"/><text x="272" y="540" text-anchor="middle" class="t1 ch">Індивідуальне</text><text x="272" y="557" text-anchor="middle" class="t1 ch">менторство</text>
 </svg></div>
-      <p class="who"><span><i style="background:var(--i)"></i>Іванка</span><span><i style="background:var(--k)"></i>Крістіна</span><span><i style="background:var(--e)"></i>Олена</span><span>— колір показує, хто відповідає</span></p></div>
+      <p class="who"><span><i class="lg-paid"></i>платні канали</span><span><i class="lg-org"></i>органіка</span><span><i class="lg-later"></i>подальші продажі</span><span>TikTok Ads під питанням: ще не знаємо, чи вдасться вести рекламу в Іспанії й зареєструвати бізнес-профіль</span></p></div>
     <div><h3 class="kph">Що вимірюємо на кожному кроці</h3>
     <ul class="kp">
       <li><b>Реклама</b><span>CTR і ціна кліку</span></li>
@@ -211,7 +223,7 @@ footer{font-size:14px;color:var(--mut)}
       <li><b>Оплата</b><span>кількість покупок і ціна покупця, межа ≈ 40 €</span></li>
       <li><b>Доступ до курсу</b><span>чи всі отримали доступ без нашої допомоги</span></li>
       <li><b>Telegram-група</b><span>активність учнів, запитання до Олени</span></li>
-      <li><b>Семінар</b><span>скільки учнів хочуть прийти</span></li>
+      <li><b>Подальші продажі</b><span>скільки учнів хочуть на офлайн-семінар чи індивідуальне менторство</span></li>
     </ul></div>
   </div>
 </div></section>
